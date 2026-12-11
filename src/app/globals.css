@@ -1,0 +1,77 @@
+/* FILE: src/app/globals.css
+   The look of the web chat. Colours and fonts are defined once as variables here, then reused below. */
+
+/* Colour palette (paper, ink, deep green "pine", amber highlight) and font stacks. */
+:root {
+  --paper: #eef1ec;
+  --surface: #fbfcfa;
+  --ink: #1c2b2a;
+  --muted: #5d6f6c;
+  --pine: #1f4d45;
+  --pine-ink: #f1f6f3;
+  --amber: #c98a1b;
+  --line: #d5ddd7;
+  --danger: #a3341f;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Basic resets: sizes include padding; page fills the screen; base colours and font. */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
+
+/* Page layout: a 300px side panel next to the chat. 100dvh = full screen height, correct even with phone browser bars. */
+.shell {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  height: 100dvh;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* The green side panel with salaah times. */
+.times {
+  background: var(--pine);
+  color: var(--pine-ink);
+  padding: 28px 24px;
+  overflow-y: auto;
+}
+.brand { font-family: var(--serif); font-weight: 400; font-size: 2rem; margin: 0 0 28px; letter-spacing: 0.01em; }
+.next { margin: 0 0 20px; display: flex; flex-direction: column; gap: 2px; }
+.next-name { font-family: var(--serif); font-size: 1.1rem; opacity: 0.85; }
+.next-time { font-family: var(--serif); font-size: 3rem; line-height: 1.05; color: #f3c978; }
+.rows { list-style: none; margin: 0 0 20px; padding: 0; }
+.row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(241, 246, 243, 0.18); font-variant-numeric: tabular-nums; }
+.row.now { color: #f3c978; font-weight: 600; }
+.meta { font-size: 0.85rem; opacity: 0.8; margin: 4px 0; max-width: 34ch; }
+.meta a { color: inherit; }
+.osm-credit { margin-top: 20px; font-size: 0.75rem; opacity: 0.6; }
+
+/* The chat column: scrolling message list on top, message box fixed at the bottom. */
+.chat { display: flex; flex-direction: column; min-height: 0; background: var(--surface); }
+.log { flex: 1; overflow-y: auto; padding: 28px 28px 12px; display: flex; flex-direction: column; gap: 12px; }
+/* Message bubbles: Rafiq's on the left in grey-green, yours on the right in green. */
+.bubble { margin: 0; padding: 11px 15px; border-radius: 14px; max-width: min(62ch, 85%); white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble.rafiq { background: var(--paper); align-self: flex-start; border-bottom-left-radius: 4px; }
+.bubble.me { background: var(--pine); color: var(--pine-ink); align-self: flex-end; border-bottom-right-radius: 4px; }
+.bubble.pending { color: var(--muted); font-style: italic; }
+.error { margin: 0 28px 8px; color: var(--danger); font-size: 0.9rem; }
+
+/* The message box and Send button. */
+.composer { display: flex; gap: 10px; padding: 14px 28px 22px; border-top: 1px solid var(--line); }
+.composer input { flex: 1; font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+.composer button { font: inherit; font-weight: 600; padding: 0 22px; border: 0; border-radius: 10px; background: var(--pine); color: var(--pine-ink); cursor: pointer; }
+.composer button:disabled { opacity: 0.45; cursor: not-allowed; }
+/* Visible amber outline for keyboard users. */
+.composer input:focus-visible, .composer button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* Phones and narrow windows: stack the panel above the chat, hide the full times list (the next prayer is still shown) and tighten spacing. */
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .times { padding: 16px 20px; }
+  .brand { font-size: 1.5rem; margin-bottom: 12px; }
+  .next-time { font-size: 2.2rem; }
+  .rows { display: none; }
+  .log, .composer { padding-left: 16px; padding-right: 16px; }
+}
